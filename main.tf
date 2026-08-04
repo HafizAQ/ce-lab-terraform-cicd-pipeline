@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1.6.0"
+  required_version = ">= 1.10.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -21,11 +21,19 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
   enable_dns_support   = true
 
+  # tags = {
+  #   Name        = "${var.project_name}-${var.environment}-vpc"
+  #   Environment = var.environment
+  #   ManagedBy   = "terraform"
+  #   Pipeline    = "github-actions"
+  # }
+
   tags = {
     Name        = "${var.project_name}-${var.environment}-vpc"
     Environment = var.environment
     ManagedBy   = "terraform"
     Pipeline    = "github-actions"
+    CostCenter  = "engineering"
   }
 }
 
